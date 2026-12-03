@@ -134,29 +134,7 @@ The first point is encouragement. Publishing a paper feels intimidating the firs
 
 ---
 
-# What are you going to write about?
-
-<img class="strip" src="images/phd-grad-student.jpg" alt="PhD Comics strip: a timeline from before grad school to emeritus professor showing who decides what you research at each career stage" style="height:500px;">
-<p class="credit">"Piled Higher and Deeper" by Jorge Cham www.phdcomics.com</p>
-
-<!--
-The comic, from Piled Higher and Deeper by Jorge Cham, shows who decides what a researcher works on at each career stage. The graduate student researches whatever the professor wants. For the purpose of publishing this is an advantage: the student already has a funded, defined project to write about.
--->
-
----
-
-# What exactly do we mean by "publish"?
-
-<img class="strip" src="images/phd-publishing.png?v=2" alt="PhD Comics strip describing the business of scientific publishing: scientists give their work for free, volunteers review it for free, and the publisher bundles it and sells it back" style="height:500px;">
-<p class="credit">"Piled Higher and Deeper" by Jorge Cham www.phdcomics.com</p>
-
-<!--
-The comic, from Piled Higher and Deeper by Jorge Cham, gives a candid description of the business of scientific publishing: scientists give their work to the journal for free, volunteer scientists review it for free, and the publisher sells it back. The next slide shows the same process step by step.
--->
-
----
-
-# We mean a peer-reviewed journal article
+# What do we mean by "publish"?
 
 <div class="flow">
 <div class="c1">Write</div>
@@ -166,7 +144,7 @@ The comic, from Piled Higher and Deeper by Jorge Cham, gives a candid descriptio
 <div class="c5">Published!<span>with a permanent DOI</span></div>
 </div>
 
-<p style="text-align:center;font-size:32px;">A conference paper is good practice. A thesis is required. <strong>The journal article is the goal.</strong></p>
+<p style="text-align:center;font-size:32px;">We mean a <strong>peer-reviewed journal article</strong>.<br>A conference paper is good practice, and a thesis is required, but the journal article is the goal.</p>
 
 <!--
 In this talk, publishing means a peer-reviewed journal article: a paper that other researchers in the field have reviewed and an editor has accepted. The process: the author writes and submits, an editor checks that the paper fits the journal and sends it to two or three volunteer reviewers, the reviewers recommend acceptance, revision, or rejection, the author revises and responds to every comment, and the accepted paper is published with a permanent DOI. Conference papers are good practice and exposure, and the thesis is required for the degree, but the journal article is the standard of record. A thesis written as a set of papers makes the journal submission much easier.
@@ -745,17 +723,6 @@ A short list of writing requests. Avoid "in order to" and "utilize," along with 
 
 <!--
 The one guaranteed way to not get published is to never submit the paper. Peer review can feel intimidating, but finding problems is the reviewers' job and their comments improve the paper. A rejection only costs a few weeks before submitting elsewhere. A paper that is never submitted is never published.
--->
-
----
-
-# Be confident in your work!
-
-<img class="strip" src="images/phd-insignificant.png" alt="PhD Comics strip: a student is told the value of research is never immediately apparent and that in twenty years someone may find her work useful" style="width:1120px;">
-<p class="credit">"Piled Higher and Deeper" by Jorge Cham www.phdcomics.com</p>
-
-<!--
-The comic is from Piled Higher and Deeper by Jorge Cham. Students should be confident in their work. The value of research is often not apparent right away, and a paper may prove useful to someone years later, which is only possible if it has been published. A graduate student usually knows the project better than almost anyone, most papers make one modest and clear contribution, and the advisor is a co-author who shares the work.
 -->
 
 ---

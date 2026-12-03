@@ -147,7 +147,7 @@ The comic, from Piled Higher and Deeper by Jorge Cham, shows who decides what a 
 
 # What exactly do we mean by "publish"?
 
-<img class="strip" src="images/phd-publishing.png" alt="PhD Comics strip describing the business of scientific publishing: scientists give their work for free, volunteers review it for free, and the publisher bundles it and sells it back" style="height:500px;">
+<img class="strip" src="images/phd-publishing.png?v=2" alt="PhD Comics strip describing the business of scientific publishing: scientists give their work for free, volunteers review it for free, and the publisher bundles it and sells it back" style="height:500px;">
 <p class="credit">"Piled Higher and Deeper" by Jorge Cham www.phdcomics.com</p>
 
 <!--

@@ -232,20 +232,26 @@ The best guide to where to publish is the student's own reference list. Look at 
 # A few to consider
 
 <div class="shelf">
-<div class="c1" style="height:340px;">Journal of Hydrologic Engineering</div>
-<div class="c3" style="height:390px;">J. Water Resources Planning and Management</div>
-<div class="c2" style="height:320px;">J. Computing in Civil Engineering</div>
-<div class="c5" style="height:370px;">J. American Water Resources Association</div>
-<div class="c1" style="height:330px;">Water Resources Research</div>
-<div class="c3" style="height:300px;">Journal of Hydrology</div>
-<div class="c2" style="height:380px;">Environmental Modelling &amp; Software</div>
-<div class="c4 gold" style="height:350px;">Your subfield's journal</div>
+<div class="c1" style="height:260px;">Journal of Hydrologic Engineering</div>
+<div class="c3" style="height:310px;">J. Water Resources Planning and Management</div>
+<div class="c2" style="height:240px;">J. Computing in Civil Engineering</div>
+<div class="c5" style="height:290px;">J. American Water Resources Association</div>
+<div class="c1" style="height:250px;">Water Resources Research</div>
+<div class="c3" style="height:220px;">Journal of Hydrology</div>
+<div class="c2" style="height:300px;">Environmental Modelling &amp; Software</div>
+<div class="c4 gold" style="height:270px;">Your subfield's journal</div>
 </div>
 
-<p style="text-align:center;font-size:32px;margin:0;">Pick the journal <strong>before</strong> you write.</p>
+<p style="text-align:center;font-size:32px;margin:0 0 16px;">Pick the journal <strong>before</strong> you write. For each candidate:</p>
+
+<div class="chips" style="margin:0;">
+<div class="c1" style="font-size:28px;padding:18px 10px;">Check the scope</div>
+<div class="c3" style="font-size:28px;padding:18px 10px;">Skim recent articles</div>
+<div class="c5" style="font-size:28px;padding:18px 10px;">Read author instructions</div>
+</div>
 
 <!--
-For civil and environmental engineering students, the ASCE Library at ascelibrary.org/journals publishes more than thirty journals covering structures, geotechnical, transportation, construction, water resources, and computing, including the Journal of Hydrologic Engineering, the Journal of Water Resources Planning and Management, and the Journal of Computing in Civil Engineering. Water resources students also publish in the Journal of the American Water Resources Association, Water Resources Research, the Journal of Hydrology, and Environmental Modelling and Software. Every subfield has two or three journals that everyone reads. The target journal should be chosen before writing begins, because it determines the audience, the length limit, the reference style, and which prior work to cite.
+For civil and environmental engineering students, the ASCE Library at ascelibrary.org/journals publishes more than thirty journals covering structures, geotechnical, transportation, construction, water resources, and computing, including the Journal of Hydrologic Engineering, the Journal of Water Resources Planning and Management, and the Journal of Computing in Civil Engineering. Water resources students also publish in the Journal of the American Water Resources Association, Water Resources Research, the Journal of Hydrology, and Environmental Modelling and Software. Every subfield has two or three journals that everyone reads. The target journal should be chosen before writing begins, because it determines the audience, the length limit, the reference style, and which prior work to cite. For each candidate journal, read the aims and scope (if the topic is not named there, pick a different journal), skim recent issues to see whether the paper looks like the papers the journal publishes, and read the guide for authors for length, sections, figures, and reference style. Environmental Modelling and Software is a good example to look at.
 -->
 
 ---
@@ -255,15 +261,15 @@ For civil and environmental engineering students, the ASCE Library at ascelibrar
 <div class="pic even">
 <img class="toon" src="images/submit-button.jpg" alt="Cartoon of a nervous student with eyes shut and one finger hovering over a big red button on a laptop">
 <ul class="asks">
-<li>Check the scope</li>
-<li>Skim recent articles</li>
-<li>Read the author instructions</li>
+<li>Write a draft</li>
+<li>Review with co-authors</li>
+<li>Revise</li>
 <li style="border-left-color:#b4532a;color:#b4532a;">Submit your paper!</li>
 </ul>
 </div>
 
 <!--
-Submitting follows the same four steps at every journal. Environmental Modelling and Software is a good example to look at. First, read the aims and scope; if the topic is not named there, pick a different journal. Second, skim recent issues to see whether the paper looks like the papers the journal publishes. Third, read the guide for authors for length, sections, figures, and reference style. Fourth, upload the paper through the journal's online system with a short cover letter. A first decision usually takes a few months, and a request for major revision is good news: the editor is inviting the author to fix the paper and send it back.
+Submitting follows four steps. Write a complete draft. Review it with the co-authors, starting with the advisor. Revise it based on their comments. Then submit: upload the paper through the journal's online system with a short cover letter. A first decision usually takes a few months, and a request for major revision is good news: the editor is inviting the author to fix the paper and send it back.
 -->
 
 ---

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "you-can-do-it",
+    "file": "you-can-do-it.webp",
+    "prompt": "A very determined cartoon toddler in a green and white shirt standing on a sandy beach, clenching one small fist in triumph with a fierce, confident, comically serious expression, close-up from the chest up, soft blurred beach behind \u2014 Hand-drawn editorial cartoon style, confident black ink outlines with flat watercolor fills, warm muted palette with navy blue and gold accents, plain off-white background, humorous and friendly, original characters, absolutely no text, letters, words, speech bubbles, or logos anywhere in the image",
+    "size": "1536x1024",
+    "quality": "medium",
+    "model": "gpt-image-2.5-flare",
+    "sha256": "0c1a90db64cf",
+    "usage": {
+      "input_tokens": 108,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 108
+      },
+      "output_tokens": 343,
+      "output_tokens_details": {
+        "image_tokens": 343,
+        "text_tokens": 0
+      },
+      "total_tokens": 451
+    }
+  },
+  {
+    "id": "impressive-fog",
+    "file": "impressive-fog.webp",
+    "prompt": "A proud cartoon graduate student at a cluttered desk holding up a single sheet of paper with a smug grin, a towering wobbling stack of thick thesaurus-style books beside the desk, and a dense swirling grey fog cloud pouring out of the paper and filling the room, while a small dog on the floor looks up, confused, with its head tilted \u2014 Hand-drawn editorial cartoon style, confident black ink outlines with flat watercolor fills, warm muted palette with navy blue and gold accents, plain off-white background, humorous and friendly, original characters, absolutely no text, letters, words, speech bubbles, or logos anywhere in the image",
+    "size": "1536x1024",
+    "quality": "medium",
+    "model": "gpt-image-2.5-flare",
+    "sha256": "379104abe2bb",
+    "usage": {
+      "input_tokens": 132,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 132
+      },
+      "output_tokens": 343,
+      "output_tokens_details": {
+        "image_tokens": 343,
+        "text_tokens": 0
+      },
+      "total_tokens": 475
+    }
+  },
+  {
+    "id": "reviewer-two",
+    "file": "reviewer-two.webp",
+    "prompt": "A small nervous cartoon scientist in a lab coat clutching a manuscript to their chest, standing at the bottom of a long stone staircase that leads up to three stern robed judges seated behind a very tall wooden bench, each judge holding an oversized red pen like a sceptre, dramatic comic lighting from above, the scientist's knees knocking \u2014 Hand-drawn editorial cartoon style, confident black ink outlines with flat watercolor fills, warm muted palette with navy blue and gold accents, plain off-white background, humorous and friendly, original characters, absolutely no text, letters, words, speech bubbles, or logos anywhere in the image",
+    "size": "1536x1024",
+    "quality": "medium",
+    "model": "gpt-image-2.5-flare",
+    "sha256": "e80a822cfca4",
+    "usage": {
+      "input_tokens": 128,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 128
+      },
+      "output_tokens": 343,
+      "output_tokens_details": {
+        "image_tokens": 343,
+        "text_tokens": 0
+      },
+      "total_tokens": 471
+    }
+  },
+  {
+    "id": "should-be-writing",
+    "file": "should-be-writing.webp",
+    "prompt": "A fluffy cream and brown cartoon cat lying on a red cushion, staring directly at the viewer with an extremely unimpressed, grumpy, judgmental frown and half-closed eyes, one paw resting on a closed laptop, close-up portrait \u2014 Hand-drawn editorial cartoon style, confident black ink outlines with flat watercolor fills, warm muted palette with navy blue and gold accents, plain off-white background, humorous and friendly, original characters, absolutely no text, letters, words, speech bubbles, or logos anywhere in the image",
+    "size": "1536x1024",
+    "quality": "medium",
+    "model": "gpt-image-2.5-flare",
+    "sha256": "5463e1519d44",
+    "usage": {
+      "input_tokens": 110,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 110
+      },
+      "output_tokens": 343,
+      "output_tokens_details": {
+        "image_tokens": 343,
+        "text_tokens": 0
+      },
+      "total_tokens": 453
+    }
+  }
+]

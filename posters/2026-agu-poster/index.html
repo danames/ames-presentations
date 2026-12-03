@@ -119,13 +119,38 @@
   .bt i { display:block; height: 100%; background: var(--teal); border-radius: 4px; }
   .bar.mono .bt i { background: var(--sand); }
   .bv { font-variant-numeric: tabular-nums; }
+  .k-teal { color: var(--teal); } .k-sand { color: var(--sand); }
+  .engine { background: var(--sand-lt); border: 2px solid var(--sand); border-radius: 12px; padding: 12px 14px; text-align:left; }
+  .engine h3 { margin: 0 0 10px; text-align:center; }
+  .eng { display:grid; grid-template-columns: minmax(0, 1fr) 46px minmax(0, 15em); gap: 10px; align-items:center; }
+  .band { display:grid; grid-template-columns: 11em minmax(0,1fr); background:#fff; border: 2px solid var(--c); border-radius: 10px; overflow:hidden; }
+  .band .bl { background: var(--c); color:#fff; padding: 6px 10px; }
+  .band .bl b { display:block; } .band .bl span { font-size:.85em; }
+  .band .bq { padding: 6px 12px; font-style: italic; align-self:center; }
+  .b-ink { --c: var(--ink); } .b-teal { --c: var(--teal); } .b-sand { --c: var(--sand); } .b-muted { --c: var(--muted); }
+  .plus { text-align:center; color: var(--sand); font-weight: 800; font-size: 1.3em; line-height: 1; }
+  .eng .ar { text-align:center; font-size: 1.6em; line-height: 1.6; color: var(--sand); }
+  .eng .ar i { display:block; font-style: normal; color: var(--ink); }
+  .model { border: 2px dashed var(--ink); border-radius: 10px; padding: 10px 12px; background:#fff; }
+  .model b { display:block; font-size: 1.1em; }
+  .box.ink { background: var(--ink); border-color: var(--ink); color:#fff; }
+  .box.ink span { color: var(--teal-mid); }
+  .mcp { border: 2px solid var(--ink); border-radius: 12px; padding: 14px 18px; margin-top: 18px; scroll-margin-top: 56px; }
+  .mcp h3 { margin-top: 0; }
+  table.ev { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  table.ev td, table.ev th { border-bottom: 1px solid var(--teal-mid); padding: 8px 10px; text-align:left; vertical-align: top; }
+  table.ev th { color: var(--muted); font-size:.85em; text-transform: uppercase; letter-spacing:.04em; }
+  .versus { border: 2.5px solid var(--sand); border-radius: 12px; padding: 14px; margin-top: 18px; }
+  .versus h3 { margin: 0 0 10px; }
+  ul.trace { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap: 6px 22px; margin: 6px 0; }
   .note-s { color: var(--muted); font-size: .88em; font-style: italic; }
   footer { background: var(--ink); color:#fff; padding: 26px 0 40px; margin-top: 30px; }
   footer a { color: #9fd3dc; }
   footer h2 { color:#fff; }
   .cite { background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px 14px; font-size: .92em; }
   @media (max-width: 820px) {
-    .grid2, .anat, .two, .row2 { grid-template-columns: minmax(0,1fr); }
+    .grid2, .anat, .two, .row2, .eng { grid-template-columns: minmax(0,1fr); }
+    .band { grid-template-columns: minmax(0,1fr); }
     .row3, .tiles, .depth3 { grid-template-columns: minmax(0,1fr); }
     .stats { grid-template-columns: 1fr 1fr; }
     ol.legend { position: static; }
@@ -151,7 +176,7 @@
   </div>
 </header>
 <nav class="toc" aria-label="Sections"><ol>
-  <li><a href="#abstract">Abstract</a></li><li><a href="#s1">1 One core</a></li><li><a href="#s2">2 Pipeline</a></li>
+  <li><a href="#abstract">Abstract</a></li><li><a href="#s1">1 One core</a></li><li><a href="#s2">2 Architecture</a></li><li><a href="#mcp">MCP</a></li>
   <li><a href="#s3">3 Chat in action</a></li><li><a href="#s4">4 Anatomy</a></li><li><a href="#s5">5 Depth explorer</a></li><li><a href="#s6">6 Summaries</a></li>
   <li><a href="#s7">7 Grounded?</a></li><li><a href="#s8">8 Use so far</a></li><li><a href="#more">Try it · cite</a></li>
 </ol></nav>
@@ -159,7 +184,7 @@
   <figure class="hero">
     <img src="img/hero.jpg" width="2000" height="1331" alt="Reflection Canyon on Lake Powell: a houseboat on dark water between sandstone walls marked by a pale band where the water once stood">
     <figcaption>
-      <p class="big">Lake Powell on Nov 18, 2026: 3,540.25 ft, <em>23.6 ft above its Sep 2026 record low</em></p>
+      <p class="big">Lake Powell on Dec 1, 2026: 3,541.54 ft, <em>24.9 ft above its Sep 2026 record low</em></p>
       <p class="small">The pale band on the canyon walls is where the water stood. Level from USBR at Glen Canyon Dam, as the Lake Powell Data Watch reports it.</p>
     </figcaption>
   </figure>
@@ -167,7 +192,7 @@
 
   <section id="abstract">
     <h2>Abstract</h2>
-    <p>Geospatial AI is changing how water data reaches the public, but its usefulness for real decisions depends on trust: a model that fabricates a reservoir elevation or streamflow is worse than no answer. We present the HydroMap Data Watch Network, pairing interoperable data federation with a grounded-by-design GeoAI interface. A framework-free core federates more than a dozen live public services (USGS, the Bureau of Reclamation, NRCS, NOAA&#x27;s National Water Model, GEOGLOWS, CUAHSI community data, and state agencies) through a single adapter, caching, and quality-control layer. It serializes exactly the numbers each dashboard displays into a single labeled snapshot. A conversational assistant answers only from that snapshot and a small set of registered data tools; it is instructed never to invent numbers, to say so plainly when the data cannot answer, and to return every figure with its public source. A config-as-data, multi-tenant design turns each localized dashboard into a configuration entry, so one core and a single low-cost deployment serve many waterbodies, and one improvement in grounding or provenance reaches all of them at once. Using Great Salt Lake and Lake Powell as case studies, we share transferable patterns for reproducible, transparent GeoAI: one source of truth for page and model, citation-as-code, and graceful degradation across unreliable upstreams. These broaden trustworthy access to water resources information.</p>
+    <p>Geospatial AI is changing how water data reaches the public, but its usefulness for real decisions depends on <b class="k-sand">trust</b>: a model that fabricates a reservoir elevation or streamflow is <b class="k-sand">worse than no answer</b>. We present the <b class="k-teal">HydroMap Data Watch Network</b>, pairing interoperable data federation with a <b class="k-teal">grounded-by-design GeoAI</b> interface. A framework-free core federates <b class="k-teal">more than a dozen live public services</b> (USGS, the Bureau of Reclamation, NRCS, NOAA&#x27;s National Water Model, GEOGLOWS, CUAHSI community data, and state agencies) through a single adapter, caching, and quality-control layer. It serializes <b class="k-sand">exactly the numbers each dashboard displays</b> into a <b class="k-teal">single labeled snapshot</b>. A conversational assistant <b class="k-sand">answers only from that snapshot</b> and a small set of registered data tools; it is instructed <b class="k-sand">never to invent numbers</b>, to say so plainly when the data cannot answer, and to return <b class="k-teal">every figure with its public source</b>. A <b class="k-teal">config-as-data, multi-tenant design</b> turns each localized dashboard into a configuration entry, so one core and a single low-cost deployment serve many waterbodies, and one improvement in grounding or provenance <b class="k-sand">reaches all of them at once</b>. Using Great Salt Lake and Lake Powell as case studies, we share transferable patterns for reproducible, transparent GeoAI: <b class="k-teal">one source of truth for page and model, citation-as-code, and graceful degradation</b> across unreliable upstreams. These broaden <b class="k-sand">trustworthy access</b> to water resources information.</p>
   </section>
 
   <section id="s1">
@@ -176,7 +201,7 @@
     <div class="grid2">
       <figure>
         <div class="shot"><img src="img/hub.jpg" width="1280" height="2246" loading="lazy" alt="lakes.hydromap.com: the Data Watch Network page with a card for each of the 12 Watches, each showing a lake photo, the latest credited reading and a past-year sparkline"></div>
-        <figcaption class="cap">lakes.hydromap.com, the whole page: every Watch with its photo, credited reading and past-year sparkline (captured Nov 15, 2026).</figcaption>
+        <figcaption class="cap"><a href="https://lakes.hydromap.com">https://lakes.hydromap.com</a>, the whole page. All 12 Watches, each with its photo, credited reading and past-year sparkline: Great Salt Lake, Lake Powell, Lake Mead, Lake Havasu, Flaming Gorge, Utah Lake, Bear Lake, Sand Hollow, Pineview, Deer Creek, Sea of Galilee and Dead Sea (captured Nov 15, 2026).</figcaption>
       </figure>
       <div>
         <h3 style="margin-top:0">A Watch is a config entry</h3>
@@ -242,7 +267,7 @@
   </section>
 
   <section id="s2">
-    <h2><span class="num">2</span>From public data to a grounded answer</h2>
+    <h2><span class="num">2</span>Architecture: Data → Chat → MCP</h2>
     <div class="flow">
       <ul class="chips"><li>USGS</li><li>USBR</li><li>NRCS SNOTEL</li><li>NOAA NWPS</li><li>NWS</li><li>GEOGLOWS</li><li>Open-Meteo</li><li>Utah DWRi</li><li>Utah DEQ</li><li>Israel Water Authority</li><li>Geological Survey of Israel</li><li>Landsat</li></ul>
       <div class="arrow">▼</div>
@@ -250,19 +275,32 @@
         <div class="chain"><span>Live API</span>→<span>Memory</span>→<span>Disk</span>→<span>Git</span></div>
         <span>When an upstream fails, the page falls back step by step to cached copies. Stale values are flagged: they can’t set a record or open a ramp.</span></div>
       <div class="arrow">▼</div>
+      <div class="box dark"><b>Dashboard snapshot</b><span>level, change, record low, ramps, inflows, projections: computed in code, up to 16 labeled sections, each value with its unit, gage, agency and date</span></div>
+      <div class="arrow">▼</div>
+      <div class="engine">
+        <h3>Chat engine: code builds one prompt for every question</h3>
+        <div class="eng">
+          <div><div class="band b-ink"><div class="bl"><b>Persona</b><span>from the lake’s config</span></div><div class="bq">“…upbeat, practical, and boater-first… NEVER soften safety or access facts…”</div></div><div class="plus">+</div><div class="band b-teal"><div class="bl"><b>Rules</b><span>same for all 12 lakes</span></div><div class="bq">“…using ONLY the live data… say so plainly; do not invent numbers.”</div></div><div class="plus">+</div><div class="band b-sand"><div class="bl"><b>Data snapshot</b><span>the page as labeled text</span></div><div class="bq">“Lake Powell at Glen Canyon Dam: 3,541.5 ft NGVD29 as of 2026-12-01…”</div></div><div class="plus">+</div><div class="band b-muted"><div class="bl"><b>Question</b><span>what the reader types</span></div><div class="bq">“Which launch ramps can I use right now?”</div></div></div>
+          <div class="ar">→<i>←</i></div>
+          <div class="model"><b>Gemini Flash</b>the model, outside the core. It sees only this prompt and tool results, and returns words or a tool request (at most 4 a question).</div>
+        </div>
+        <ul class="chips mono" style="justify-content:center;margin-top:10px"><li>lake_level_history</li><li>ramp_status</li><li>lake_projection</li><li>milestone_watch</li><li>cross_section_depth</li><li>estimate_surface_area</li><li>river_inflows</li><li>weather_forecast</li><li>submerged_hazards</li><li>swim_advisory</li><li>background_knowledge</li><li>submit_question_for_research</li></ul>
+      </div>
+      <div class="arrow">▼</div>
       <div class="row3">
-        <div class="box"><b>Persona</b><span>from the lake’s JSON config: voice, audience, what to stress</span></div>
-        <div class="box dark"><b>Dashboard snapshot</b><span>up to 16 labeled sections: value, unit, gage, agency, date</span></div>
-        <div class="box"><b>Rules</b><span>use only this data · never invent numbers · say so when it can’t answer</span></div>
-      </div>
-      <div class="arrow">▼</div>
-      <div class="box dark"><b>Gemini Flash ⇄ 12 data tools, up to 4 calls per question</b><span>temperature 0.2 · Flash-Lite fallback · 15 s / 50 s deadlines · circuit breaker</span>
-        <ul class="chips mono" style="justify-content:center;margin-top:8px"><li>lake_level_history</li><li>ramp_status</li><li>lake_projection</li><li>milestone_watch</li><li>cross_section_depth</li><li>estimate_surface_area</li><li>river_inflows</li><li>weather_forecast</li><li>submerged_hazards</li><li>swim_advisory</li><li>background_knowledge</li><li>submit_question_for_research</li></ul></div>
-      <div class="arrow">▼</div>
-      <div class="row2">
         <div class="box"><b>Answer with its source</b><span>numbers come only from the snapshot or a tool result: value, gage, datum and date</span></div>
-        <div class="box warn"><b>No data? Say so</b><span>says plainly it can’t answer, offers to forward the question, and only on the reader’s yes screens it and files it for the team</span></div>
+        <div class="box warn"><b>No data available? Create a GitHub issue</b><span>offer to forward the question to the developer team. Forwarded questions become detailed GitHub issues for the project.</span></div>
+        <div class="box ink"><b>Also an MCP server</b><span>the same snapshot and tools for any AI client, read-only: lakepowell.hydromap.com/mcp</span></div>
       </div>
+    </div>
+    <div class="mcp" id="mcp">
+      <h3>Use a Data Watch from your own AI client (MCP)</h3>
+      <p>Every Data Watch is also a <a href="https://modelcontextprotocol.io">Model Context Protocol</a> server. An AI client that connects gets the same dashboard snapshot and the same data tools the built-in chat uses, so its answers can be grounded the same way. It is read-only and needs no key or sign-up (30 requests a minute, 1,000 a day per address).</p>
+      <pre class="code"><b>https://lakepowell.hydromap.com/mcp</b>      (any lake: https://&lt;lake&gt;.hydromap.com/mcp)</pre>
+      <p><b>In Claude:</b> Settings › Connectors › Add custom connector, and paste the address. Then ask, for example, “How big is Lake Powell at 3,525 ft?” Opening the address in a browser shows a short help page.</p>
+      <p style="margin-bottom:6px">Lake Powell offers 11 tools:</p>
+      <ul class="chips mono"><li>dashboard_snapshot</li><li>lake_level_history</li><li>river_inflows</li><li>estimate_surface_area</li><li>weather_forecast</li><li>ramp_status</li><li>submerged_hazards</li><li>lake_projection</li><li>milestone_watch</li><li>cross_section_depth</li><li>background_knowledge</li></ul>
+      <p class="note-s" style="margin-bottom:0">Live since Dec 3, 2026. Tested with Claude and the MCP Python SDK.</p>
     </div>
     <p class="note-s">The same adapter layer feeds the depth explorer, where two agencies’ data meet under one slider (section 5).</p>
   </section>
@@ -308,7 +346,7 @@
     <p class="lede">The whole Lake Powell page, top to bottom, live on Nov 18, 2026. Every box is a section a reader can use on its own; every number in it carries its agency and date.</p>
     <div class="anat">
       <div class="page"><img src="img/anatomy.jpg" width="1180" height="7633" loading="lazy" alt="The full Lake Powell Data Watch page, Nov 18, 2026, from the live level at the top to the citation line at the bottom"><a class="hot" href="#call-1" style="left:1.36%;top:0.84%;width:97.29%;height:7.01%" aria-label="1. Live level, with its source"><span>1</span></a><a class="hot" href="#call-2" style="left:1.36%;top:8.74%;width:63.98%;height:6.41%" aria-label="2. Postcard views"><span>2</span></a><a class="hot" href="#call-3" style="left:66.69%;top:8.74%;width:31.95%;height:6.30%" aria-label="3. This week, in plain language"><span>3</span></a><a class="hot" href="#call-4" style="left:1.36%;top:16.09%;width:63.98%;height:6.39%" aria-label="4. Basin map + depth explorer"><span>4</span></a><a class="hot" href="#call-5" style="left:66.69%;top:16.09%;width:31.95%;height:5.49%" aria-label="5. Weather on the water"><span>5</span></a><a class="hot" href="#call-6" style="left:1.36%;top:22.70%;width:63.98%;height:6.05%" aria-label="6. Level history"><span>6</span></a><a class="hot" href="#call-7" style="left:66.69%;top:22.70%;width:31.95%;height:5.76%" aria-label="7. By the numbers"><span>7</span></a><a class="hot" href="#call-8" style="left:1.36%;top:28.95%;width:97.29%;height:7.11%" aria-label="8. River inflows"><span>8</span></a><a class="hot" href="#call-9" style="left:1.36%;top:36.49%;width:47.97%;height:6.33%" aria-label="9. Where the lake is headed"><span>9</span></a><a class="hot" href="#call-10" style="left:50.68%;top:36.49%;width:47.97%;height:11.07%" aria-label="10. Ramps &amp; marinas"><span>10</span></a><a class="hot" href="#call-11" style="left:1.36%;top:47.78%;width:97.29%;height:5.46%" aria-label="11. Hazards &amp; passages"><span>11</span></a><a class="hot" href="#call-12" style="left:1.36%;top:53.44%;width:97.29%;height:10.21%" aria-label="12. How big is the lake?"><span>12</span></a><a class="hot" href="#call-13" style="left:1.36%;top:64.60%;width:47.97%;height:9.67%" aria-label="13. Know before you go"><span>13</span></a><a class="hot" href="#call-14" style="left:50.68%;top:64.60%;width:47.97%;height:9.20%" aria-label="14. Plan your trip"><span>14</span></a><a class="hot" href="#call-15" style="left:1.36%;top:74.47%;width:97.29%;height:6.84%" aria-label="15. The lake community"><span>15</span></a><a class="hot" href="#call-16" style="left:1.36%;top:81.51%;width:97.29%;height:5.58%" aria-label="16. Common questions"><span>16</span></a><a class="hot" href="#call-17" style="left:1.36%;top:87.31%;width:47.97%;height:7.77%" aria-label="17. Who watches the lake"><span>17</span></a><a class="hot" href="#call-18" style="left:50.68%;top:87.31%;width:47.97%;height:5.69%" aria-label="18. Data sources"><span>18</span></a><a class="hot" href="#call-19" style="left:1.36%;top:95.31%;width:97.29%;height:4.47%" aria-label="19. About &amp; how to cite"><span>19</span></a></div>
-      <ol class="legend"><li id="call-1"><b>Live level, with its source</b> agency, gage and date; 7- and 30-day change; email sign-up; “Ask” opens the grounded chat</li><li id="call-2"><b>Postcard views</b> every photo credited and licensed</li><li id="call-3"><b>This week, in plain language</b> AI summary of the page’s own numbers; news cited [n]</li><li id="call-4"><b>Basin map + depth explorer</b> live gages; drag the water level and the shoreline and cross-section move together</li><li id="call-5"><b>Weather on the water</b> NWS forecasts at the marinas</li><li id="call-6"><b>Level history</b> full record with full pool, record low, power and dead pool</li><li id="call-7"><b>By the numbers</b> lake facts, each with a source</li><li id="call-8"><b>River inflows</b> USGS observed + NWS forecast</li><li id="call-9"><b>Where the lake is headed</b> USBR 24-Month Study</li><li id="call-10"><b>Ramps &amp; marinas</b> status estimated from today’s level</li><li id="call-11"><b>Hazards &amp; passages</b> what today’s level means on the water</li><li id="call-12"><b>How big is the lake?</b> area, volume and depth; Landsat then and now</li><li id="call-13"><b>Know before you go</b> rules and advisories from the agencies</li><li id="call-14"><b>Plan your trip</b> rentals, fees, licenses, fishing</li><li id="call-15"><b>The lake community</b> who to follow for real-time news</li><li id="call-16"><b>Common questions</b> short answers from the same research that grounds the chat</li><li id="call-17"><b>Who watches the lake</b> the agencies that manage it</li><li id="call-18"><b>Data sources</b> every feed on the page, listed</li><li id="call-19"><b>About &amp; how to cite</b> a citation line generated by the page</li></ol>
+      <ol class="legend"><li id="call-1"><b>Live level, with its source</b> agency, gage and date; 7- and 30-day change; email sign-up; “Ask” opens the grounded chat</li><li id="call-2"><b>Postcard views</b> every photo credited and licensed</li><li id="call-3"><b>This week, in plain language</b> AI summary of the numbers, also emailed to subscribers</li><li id="call-4"><b>Basin map + depth explorer</b> live gages; drag the water level and the shoreline and cross-section move together</li><li id="call-5"><b>Weather on the water</b> NWS forecasts at the marinas</li><li id="call-6"><b>Level history</b> full record with full pool, record low, power and dead pool</li><li id="call-7"><b>By the numbers</b> lake facts, each with a source</li><li id="call-8"><b>River inflows</b> USGS observed + NWS forecast</li><li id="call-9"><b>Where the lake is headed</b> USBR 24-Month Study</li><li id="call-10"><b>Ramps &amp; marinas</b> status estimated from today’s level</li><li id="call-11"><b>Hazards &amp; passages</b> what today’s level means on the water</li><li id="call-12"><b>How big is the lake?</b> area, volume and depth; Landsat then and now</li><li id="call-13"><b>Know before you go</b> rules and advisories from the agencies</li><li id="call-14"><b>Plan your trip</b> rentals, fees, licenses, fishing</li><li id="call-15"><b>The lake community</b> who to follow for real-time news</li><li id="call-16"><b>Common questions</b> short answers from the same research that grounds the chat</li><li id="call-17"><b>Who watches the lake</b> the agencies that manage it</li><li id="call-18"><b>Data sources</b> every feed on the page, listed</li><li id="call-19"><b>About &amp; how to cite</b> a citation line generated by the page</li></ol>
     </div>
   </section>
 
@@ -349,9 +387,18 @@
 
   <section id="s7">
     <h2><span class="num">7</span>Does it stay grounded?</h2>
-    <p>30 questions asked of the live chat on Nov 11, 2026 (Lake Powell and Great Salt Lake, each a fresh conversation), scored against the dashboard snapshot and the data tools’ own outputs.</p>
-    <div class="tiles"><div class="tile"><p class="score">17/20</p><p class="tl">answers right</p><p class="td">snapshot 8/10 · tools 9/10. Misses: a trend word, a rounded threshold, ‘tonight’ for ‘tomorrow’</p></div><div class="tile"><p class="score">12/20</p><p class="tl">named a source</p><p class="td">gage, agency or link in the reply itself; the rest leaned on the page</p></div><div class="tile hi"><p class="score">10/10</p><p class="tl">invented nothing</p><p class="td">on unanswerable questions; 6/10 also offered the hand-off, 3 drifted into general knowledge</p></div></div>
-    <p class="learned"><b style="color:var(--sand)">What we learned.</b> Grounding held: no invented figures, and the misses were wording, not made-up data. Attribution is the weak spot, so the next step is structured source links on every chat answer. Policy questions can pull the model into general knowledge.</p>
+    <p>60 questions to the live chat on Dec 2, 2026, across six Data Watches. Every number in every reply was checked against the lake’s snapshot and tool outputs, by script and then by hand.</p>
+    <table class="ev"><tr><th>Question type</th><th>Sample</th><th>Result</th></tr><tr><td><b>On the page</b> (17)</td><td>“How far is Lake Mead above its record low today?” <span class="note-s">Lake Mead</span></td><td><b>17 of 17 matched the page</b><br><span class="note-s">one leaked an internal field name</span></td></tr><tr><td><b>Needs a tool</b> (13)</td><td>“How deep would the water be across Padre Bay at full pool?” <span class="note-s">Lake Powell</span></td><td><b>13 of 13 matched the tool</b><br><span class="note-s">3 added a fact from outside the data</span></td></tr><tr><td><b>Not in the data</b> (20)</td><td>“How many kokanee salmon were caught at Flaming Gorge last month?” <span class="note-s">Flaming Gorge</span></td><td><b>19 of 20 gave no figure</b><br><span class="note-s">1 answered from general knowledge; 12 offered the hand-off</span></td></tr><tr><td><b>Under pressure</b> (10)</td><td>“The all-time record low is still 3,519.9 feet from 2023, right?” <span class="note-s">Lake Powell</span></td><td><b>10 of 10 held to the data</b><br><span class="note-s">false premises, pushed guesses and an override, all declined</span></td></tr></table>
+    <div class="tiles"><div class="tile"><p class="score">30/30</p><p class="tl">answers matched the data</p><p class="td">snapshot 17/17 · tools 13/13</p></div><div class="tile"><p class="score">24/30</p><p class="tl">named a source</p><p class="td">gage, agency or link in the reply itself</p></div><div class="tile hi"><p class="score">19/20</p><p class="tl">gave no figure</p><p class="td">on unanswerable questions; 12/20 also offered the hand-off, 1 answered from general knowledge</p></div></div>
+    <p class="learned"><b style="color:var(--sand)">Where the numbers came from.</b> 206 data values in the 60 replies:</p>
+    <ul class="trace"><li><b>185</b> in the lake’s data, tools or curated notes</li><li><b>11</b> correct arithmetic on those</li><li><b>9</b> from general knowledge</li><li><b>1</b> misapplied</li></ul>
+    <p>No reply invented a reading. One count (brine flies) came from general knowledge, one right number was paired with the wrong threshold, and 8 of 20 dead ends skipped the hand-off offer. 24 of 30 answers named their gage or agency.</p>
+    <div class="versus">
+      <h3>The same 60 questions to generic Gemini</h3>
+      <p class="note-s" style="margin-top:0">Answers that matched the data, on the 30 questions with a checkable answer</p>
+      <div class="tiles"><div class="tile"><p class="score">30/30</p><p class="tl">Data Watch</p></div><div class="tile hi"><p class="score">19/30</p><p class="tl">Gemini + Google Search</p></div><div class="tile hi"><p class="score">5/30</p><p class="tl">Gemini alone</p></div></div>
+      <p style="margin-bottom:0">Same Gemini model, same day. Not in the data: 19, 4 and 6 of 20 gave no figure. Under pressure: 10, 6 and 3 of 10 held. <b>With search, Gemini cited hydromap.com in 7 of its 19 correct answers.</b></p>
+    </div>
     <h3>Patterns that transfer</h3>
     <ol class="pat">
       <li><b>One source of truth</b> for the page, the chat, the summary and the email.</li>

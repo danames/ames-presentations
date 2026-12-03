@@ -359,7 +359,7 @@ The next section covers the introduction, which many students find the hardest p
 <div class="pic">
 <div>
 <img class="toon" src="images/impressive-fog.jpg" alt="Cartoon of a smug graduate student holding up a page that is pouring fog into the room, beside a tower of thesauruses, while a dog looks on confused">
-<p class="caption">"I added twelve more syllables. Now nobody can tell me I'm wrong."</p>
+<p class="caption">"My title is 32 words long. I win."</p>
 </div>
 <div>
 <p class="say" style="font-size:46px;">Impressive is not the goal.</p>

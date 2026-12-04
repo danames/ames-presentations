@@ -90,12 +90,20 @@ Coverage thins with depth. Level 1 reaches all 8,801 public resources in the Jul
 ![bg contain](images/slide-11.jpg)
 
 <!--
-Beyond the chatbot. Working today: Level 1 is open at the MCP endpoint as ten tools any AI client can add; Levels 2 and 3 run behind the site's agent, built the same way; USGS observations are available through tools of the same design. Proposed next steps: open Levels 2 and 3 on the MCP endpoint, apply the same pattern to more sources, and build a registry that runs each server's probe question. Later: assistants hosted by the repositories themselves, and public-facing sites only after an evaluation with a safety case. On the left, each MCP server declares its coverage: extent, exclusions, denominators, freshness, what an empty answer means, and one question it must always answer. This is a specification with worked examples today, not a running registry.
+Beyond the chatbot. Working today: Level 1 is open at the MCP endpoint as ten tools any AI client can add; Levels 2 and 3 run behind the site's agent, built the same way; USGS observations are available through tools of the same design. Proposed next steps: open Levels 2 and 3 on the MCP endpoint, apply the same pattern to more sources, and build a registry that runs each server's probe question. Later: assistants hosted by the repositories themselves, and public-facing sites only after an evaluation with a safety case. On the left, each MCP server declares its coverage: extent, exclusions, denominators, freshness, what an empty answer means, and one question it must always answer. This is a specification with worked examples today, not a running registry. The photos are Lake Powell, Bear Lake and Utah Lake, from the HydroMap Data Watch.
 -->
 
 ---
 
 ![bg contain](images/slide-12.jpg)
+
+<!--
+The vision: Ask-Water. The screen captures show a working prototype at ask-hydroshare.hydromap.com/water, taken December 4, 2026. On the left is its registry of water data servers: the Ask-HydroShare catalogue tools, the CIROH National Water Model server, and USGS Water Data observations. On the right is one live answer to a question about the Logan River: observed USGS flow at the gage, and HydroShare datasets on its water quality, each labelled by its source. HydroShare and USGS answer together today; the National Water Model server is registered and waits for its endpoint. The proposed next step is to admit more sources by the same rules, so that one chat reaches every water data source that registers and says what it can and cannot see.
+-->
+
+---
+
+![bg contain](images/slide-13.jpg)
 
 <!--
 Thank you. The QR code opens the chat page at ask-hydroshare.hydromap.com. The MCP endpoint for AI assistants is ask-hydroshare.hydromap.com/mcp/; opening that address in a browser shows instructions for adding it as a connector.

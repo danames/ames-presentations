@@ -74,7 +74,7 @@ A measurement on Level 1 type questions. Sixty labelled questions were asked thr
 ![bg contain](images/slide-09.jpg)
 
 <!--
-Why MCP. The graphic compares two ways to get power to a phone: hardwiring it into the wall, or using a standard outlet. Without a standard, every AI project hand-wires its own way into each dataset. With the Model Context Protocol (MCP), a repository publishes one set of tools and any AI assistant can plug in. For HydroShare, the ten Level 1 tools are that outlet, and they are open today.
+Why MCP. The graphic compares two ways to get power to a phone: hardwiring it into the wall, or using a standard outlet. Without a standard, every AI project hand-wires its own way into each dataset. With the Model Context Protocol (MCP), a repository publishes one set of tools and any AI assistant can plug in. For HydroShare, the ten Level 1 tools are that outlet, and they are open today. The ten tools are describe_corpus, search_resources, get_resource, list_by_author, count_by, rank_values_by, rank_resources_by, coverage_report, spatial_query and related_resources.
 -->
 
 ---

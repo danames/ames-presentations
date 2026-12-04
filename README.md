@@ -8,6 +8,7 @@ deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main
 
 | Talk | Live deck |
 | --- | --- |
+| Ask-HydroShare: natural-language discovery across CUAHSI HydroShare · AGU Annual Meeting 2026 | [open](https://danames.com/ames-presentations/presentations/2026-agu-ask-hydroshare/) |
 | Every Graduate Student Needs to Publish · BYU graduate seminar, updated 2026 | [open](https://danames.com/ames-presentations/presentations/2026-graduate-students-publish/) |
 | Grounded GeoAI for Water (poster) · AGU Annual Meeting 2026 | [open](https://danames.com/ames-presentations/posters/2026-agu-poster/) |
 | From Reach IDs to Reasoning Agents · CIROH Science Meeting 2026 | [open](https://danames.com/ames-presentations/presentations/2026-ciroh-science-meeting/) |
